@@ -1,0 +1,372 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#fff8f0;
+color:#333;
+
+}
+
+
+header{
+position:fixed;
+width:100%;
+top:0;
+background:#b22222;
+padding:18px 10%;
+z-index:999;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+}
+
+nav h1{
+color:white;
+
+}
+
+nav ul{
+display:flex;
+list-style:none;
+
+}
+
+nav ul li{
+margin-left:30px;
+
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:500;
+transition:.3s;
+}
+
+nav a:hover{
+color:#ffd700;
+}
+
+.hero{
+height:100vh;
+background:url(immagini/hero.jpg) center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.hero-text{
+background:rgba(0,0,0,.6);
+padding:50px;
+border-radius:20px;
+color:white;
+animation:fade 1.5s;
+}
+
+.hero h2{
+font-size:60px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:22px;
+margin-bottom:30px;
+}
+
+.btn{
+background:#2f2d2d;
+padding:15px 40px;
+color:white;
+text-decoration:none;
+border-radius:50px;
+transition:.4s;
+}
+
+.btn:hover{
+background:#ffb703;
+transform:scale(1.1);
+}
+
+section{
+padding:100px 10%;
+}
+
+section h2{
+text-align:center;
+margin-bottom:50px;
+font-size:40px;
+color:#ffffff;
+
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+overflow:hidden;
+box-shadow:0 10px 20px rgba(0,0,0,.2);
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card h3{
+padding:15px;
+}
+
+.card p{
+padding:0 15px;
+}
+
+.card span{
+display:block;
+padding:20px;
+font-size:22px;
+font-weight:bold;
+color:#b22222;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+transition:.4s;
+cursor:pointer;
+}
+
+.gallery img:hover{
+transform:scale(1.08);
+}
+
+form{
+max-width:600px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+form input{
+padding:15px;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+form button{
+padding:15px;
+background:#b22222;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+transition:.4s;
+}
+
+form button:hover{
+background:#228b22;
+}
+
+#contact{
+text-align:center;
+line-height:2;
+}
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:25px;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(50px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+
+
+
+}
+/* ==========================================================================
+   STILE LOGO INGRANDITO E COERENTE
+   ========================================================================== */
+
+.logo {
+    display: inline-block;
+    color: white;
+    font-size: 32px; /* Ingrandito da 24px a 32px per dare l'importanza di un vero logo */
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap; /* Evita che il testo vada a capo su due righe */
+    transition: transform 0.3s ease, color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Quando passi il mouse sopra: si ingrandisce ulteriormente, diventa oro e ha il contorno */
+.logo:hover {
+    color: #ffd700;
+    transform: scale(1.08); /* Si ingrandisce leggermente in modo armonioso */
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+}
+
+/* Quando fai click: effetto pressione */
+.logo:active {
+    transform: scale(0.96);
+}
+
+
+.hamburger{
+
+display:none;
+
+cursor:pointer;
+
+}
+
+.hamburger span{
+
+display:block;
+
+width:28px;
+height:3px;
+
+background:white;
+
+margin:5px;
+
+transition:.3s;
+
+border-radius:20px;
+
+}
+
+.nav-menu{
+position:static;
+display:flex;
+gap:30px;
+list-style:none;
+}
+.nav-menu.active{
+left:0;
+}
+.nav-menu li{
+list-style:none;
+}
+
+.nav-menu a{
+color:white;
+font-size:26px;
+text-decoration:none;
+font-weight:600;
+padding:10px 20px;
+display:block;
+transition:0.3s;
+}
+
+.nav-menu a:hover{
+color:#ffd700;
+transform:scale(1.1);
+}
+.hamburger.active span:nth-child(1){
+transform:translateY(8px) rotate(45deg);
+}
+
+.hamburger.active span:nth-child(2){
+opacity:0;
+}
+
+.hamburger.active span:nth-child(3){
+transform:translateY(-8px) rotate(-45deg);
+}
+body.menu-open{
+overflow:hidden;
+}
+
+@media(max-width:1370px){
+nav h1{
+    size: 20px;
+}
+
+}
+
+
+@media(max-width:968px){
+nav h1{
+    font-size: 28px;
+}
+.hamburger{
+display:block;
+}
+
+/* MENU A PANNELLO (NON FULLSCREEN) */
+.nav-menu{
+
+position:fixed;
+top:0;
+right:-280px;
+
+width:280px;
+height:100vh;
+
+background:#b22222;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+
+gap:20px;
+
+transition:0.4s ease;
+
+z-index:1000;
+
+box-shadow:-5px 0 15px rgba(0,0,0,0.3);
+
+}
+
+.nav-menu.active{
+right:0;
+}
+
+.hero-text{
+    margin-top: 20px;
+}
+
+}
